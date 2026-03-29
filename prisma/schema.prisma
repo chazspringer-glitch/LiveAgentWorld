@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Agent {
+  id             String    @id @default(cuid())
+  name           String
+  agentType      String    // "ember" | "aqua" | "flora" | "volt" | "psy"
+  evolutionStage Int       @default(1)  // 1, 2, 3
+  level          Int       @default(1)
+  experience     Int       @default(0)
+  intelligence   Int       @default(50)
+  creativity     Int       @default(50)
+  loyalty        Int       @default(50)
+  energy         Int       @default(100)
+  personality    String    // JSON string of PersonalityTraits
+  totalChats     Int       @default(0)
+  totalTrainings Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  memories       Memory[]
+  messages       Message[]
+}
+
+model Memory {
+  id         String   @id @default(cuid())
+  agentId    String
+  agent      Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  memoryType String   // "short_term" | "long_term" | "reflection"
+  content    String
+  importance Int      @default(5)  // 1-10
+  createdAt  DateTime @default(now())
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  agentId   String
+  agent     Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  role      String   // "user" | "assistant"
+  content   String
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ──────────────────────────────────── */
+:root {
+  --gb-darkest: #0f380f;
+  --gb-dark: #306230;
+  --gb-light: #8bac0f;
+  --gb-lightest: #9bbc0f;
+  --gb-white: #e0f8cf;
+}
+
+/* ── Base Styles ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--gb-darkest);
+  color: var(--gb-lightest);
+  font-family: 'Press Start 2P', cursive;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Pixel Panel (main reusable container) ───────────────────── */
+.pixel-panel {
+  background-color: var(--gb-darkest);
+  border: 3px solid var(--gb-light);
+  box-shadow:
+    3px 3px 0 0 var(--gb-dark),
+    inset 0 0 0 1px var(--gb-dark);
+}
+
+/* ── Scan Line Effect ────────────────────────────────────────── */
+.scanlines {
+  position: relative;
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.08) 3px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Blinking Cursor ─────────────────────────────────────────── */
+@keyframes blink {
+  0%,
+  100% { opacity: 1; }
+  50%   { opacity: 0; }
+}
+
+.blink-cursor::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+}
+
+/* ── Pixel Typography ────────────────────────────────────────── */
+.text-pixel-xs   { font-size: 8px;  line-height: 1.6; }
+.text-pixel-sm   { font-size: 10px; line-height: 1.8; }
+.text-pixel-base { font-size: 12px; line-height: 2; }
+.text-pixel-lg   { font-size: 14px; line-height: 2; }
+.text-pixel-xl   { font-size: 18px; line-height: 1.8; }
+.text-pixel-2xl  { font-size: 22px; line-height: 1.5; }
+
+/* ── Shimmer Effect ──────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--gb-dark)    25%,
+    var(--gb-lightest) 50%,
+    var(--gb-dark)    75%
+  );
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Terminal Scrollbar ──────────────────────────────────────── */
+.terminal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gb-light) var(--gb-dark);
+}
+
+.terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.terminal-scroll::-webkit-scrollbar-track {
+  background: var(--gb-dark);
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: var(--gb-light);
+}
+
+/* ── Game Boy Screen Glow ────────────────────────────────────── */
+.screen-glow {
+  box-shadow:
+    0 0 20px #9bbc0f33,
+    0 0 40px #9bbc0f1a,
+    inset 0 0 20px #0f380f88;
+}
+
+/* ── CRT Effect ──────────────────────────────────────────────── */
+.crt {
+  animation: crtFlicker 0.15s infinite;
+}
+
+@keyframes crtFlicker {
+  0%   { opacity: 0.97; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.97; }
+}
+
+/* ── Pixel Border Variants ───────────────────────────────────── */
+.pixel-border-fire   { border-color: #ff4500; box-shadow: 0 0 8px #ff450044; }
+.pixel-border-water  { border-color: #0088ff; box-shadow: 0 0 8px #0088ff44; }
+.pixel-border-grass  { border-color: #00aa44; box-shadow: 0 0 8px #00aa4444; }
+.pixel-border-volt   { border-color: #ffcc00; box-shadow: 0 0 8px #ffcc0044; }
+.pixel-border-psychic { border-color: #9900ff; box-shadow: 0 0 8px #9900ff44; }
+
+/* ── Selection Highlight ─────────────────────────────────────── */
+.selected {
+  background-color: var(--gb-dark);
+  outline: 3px solid var(--gb-lightest);
+  outline-offset: 2px;
+}
+
+/* ── Disable text selection on interactive elements ─────────── */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── Glowing text for stage indicators ──────────────────────── */
+.glow-text-green {
+  text-shadow: 0 0 8px #9bbc0f, 0 0 16px #9bbc0f44;
+}
+
+.glow-text-yellow {
+  text-shadow: 0 0 8px #ffcc00, 0 0 16px #ffcc0044;
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 8px #9900ff, 0 0 16px #9900ff44;
+}
+
+/* ── Game Screen Wrapper ─────────────────────────────────────── */
+.game-screen {
+  background: var(--gb-darkest);
+  border: 4px solid var(--gb-light);
+  box-shadow:
+    0 0 0 2px var(--gb-dark),
+    0 0 30px #9bbc0f22,
+    6px 6px 0 0 #000000aa;
+}
+
+/* ── Typewriter effect ───────────────────────────────────────── */
+@keyframes typewriter {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typewriter 1.5s steps(30) forwards;
+}
+
+/* ── Stat bar animation ──────────────────────────────────────── */
+@keyframes statFill {
+  from { width: 0; }
+  to   { width: var(--stat-target); }
+}
+
+.stat-fill-animate {
+  animation: statFill 0.8s ease-out forwards;
+}
